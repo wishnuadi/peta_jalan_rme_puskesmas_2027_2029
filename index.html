@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<!-- Simpan sebagai peta-jalan-rme-07.html lalu buka di browser. -->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peta Jalan RME Puskesmas 2027–2029 · Katalog Inisiatif 07</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff; --paper:#f6f7f6; --paper2:#eef0ee;
+  --ink:#101314; --ink2:#3d4a4d; --muted:#6b7a7d;
+  --line:#e4e7e5; --line2:#cfd5d2;
+  --teal:#0d6e66; --teal-deep:#0a3d3f; --teal-soft:#e8f2f0;
+  --blue:#1d4ed8; --amber:#b45309; --red:#c02626; --green:#15803d; --violet:#6d28d9; --rose:#be185d;
+  --nav:58px;
+  --disp:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 20px)}
+body{background:var(--white);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:60;
+  background:linear-gradient(90deg,var(--teal) 0%,var(--teal) 32%,var(--blue) 52%,var(--violet) 68%,var(--amber) 84%,var(--red) 100%)}
+::selection{background:#c9e8e3;color:var(--teal-deep)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:var(--teal)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--paper)}
+a{color:var(--teal);text-decoration:none}
+button,input{font-family:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+.nav{position:fixed;top:3px;left:0;right:0;height:var(--nav);z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;height:100%;gap:20px}
+.brand{font-family:var(--disp);font-weight:800;font-size:15px;letter-spacing:-.2px;white-space:nowrap;color:var(--ink)}
+.brand i{font-style:normal;color:var(--teal)}
+.navlinks{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{height:0}
+.navlinks a{position:relative;font-size:13px;font-weight:500;color:var(--ink2);padding:7px 10px;white-space:nowrap;border-radius:6px;transition:.15s}
+.navlinks a:hover{color:var(--teal);background:var(--teal-soft)}
+.navlinks a.on{color:var(--teal-deep);font-weight:600}
+.navlinks a.on::after{content:"";position:absolute;left:10px;right:10px;bottom:1px;height:2px;background:var(--teal)}
+.btn{border:1px solid var(--line2);background:var(--white);color:var(--ink);font-size:12.5px;font-weight:600;
+  padding:7px 13px;border-radius:7px;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-soft)}
+.btn:active{transform:translateY(1px)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.dark:hover{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+
+header.hero{padding:calc(var(--nav) + 66px) 0 0}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(34px,5.4vw,60px);line-height:1.02;letter-spacing:-1.4px;max-width:19ch}
+h1 span{color:var(--teal)}
+.hero-lead{font-size:17px;color:var(--ink2);max-width:62ch;margin-top:20px}
+.hero-lead b{color:var(--ink);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{font-family:var(--mono);font-size:11px;padding:5px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2)}
+.tag.hot{border-color:#e6c9a8;background:#fdf6ec;color:var(--amber)}
+.figs{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:10px;margin:38px 0 0;overflow:hidden}
+.fig{padding:20px 20px 18px;border-right:1px solid var(--line)}
+.fig:last-child{border-right:none}
+.fig b{display:block;font-family:var(--disp);font-weight:800;font-size:30px;line-height:1;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.fig span{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:8px}
+.fig em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+.fig.a b{color:var(--teal)} .fig.b b{color:var(--green)} .fig.c b{color:var(--red)} .fig.d b{color:var(--violet)}
+
+.guide{margin-top:34px;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:8px;padding:22px 24px;background:var(--paper)}
+.guide h2{font-family:var(--disp);font-size:17px;font-weight:800;margin-bottom:14px}
+.guide ol{list-style:none;counter-reset:g;display:grid;gap:9px}
+.guide li{counter-increment:g;font-size:13.5px;color:var(--ink2);padding-left:30px;position:relative}
+.guide li::before{content:counter(g);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:11px;font-weight:600;
+  color:var(--teal);border:1px solid var(--line2);background:var(--white);width:20px;height:20px;display:grid;place-items:center;border-radius:5px}
+.guide li b{color:var(--ink);font-weight:600}
+.guide .legend{margin-top:16px;padding-top:14px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--ink2);display:grid;gap:6px}
+
+section{padding:76px 0 0}
+.shead{max-width:800px;margin-bottom:24px}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.kick::after{content:"";height:1px;width:60px;background:var(--line2)}
+h2.st{font-family:var(--disp);font-weight:800;font-size:clamp(24px,3.2vw,34px);line-height:1.1;letter-spacing:-.7px;margin-bottom:10px}
+.shead p{color:var(--ink2);font-size:14.5px}
+h3.bt{font-family:var(--disp);font-weight:800;font-size:17px;letter-spacing:-.2px;margin:34px 0 4px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+h3.bt em{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-left:10px}
+.grp{font-family:var(--disp);font-weight:800;font-size:15px;margin:26px 0 0;padding:9px 14px;border-radius:7px;border-left:3px solid var(--gc,var(--teal));background:var(--gb,var(--paper))}
+.grp small{display:block;font-family:var(--body);font-weight:500;font-size:12px;color:var(--ink2);margin-top:2px}
+.note{font-size:12.5px;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:14px}
+.note b{color:var(--ink)}
+.note ul{margin:0;padding-left:18px;display:grid;gap:7px}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 6px}
+.tools input[type=search]{flex:1 1 260px;min-width:200px;padding:9px 13px;border:1px solid var(--line2);border-radius:8px;font-size:13.5px;color:var(--ink);background:var(--white)}
+.tools input[type=search]:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,110,102,.12)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.seg button{border:none;background:var(--white);padding:8px 13px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;border-right:1px solid var(--line);transition:.15s}
+.seg button:last-child{border-right:none}
+.seg button:hover{background:var(--paper)}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button.on[data-g="M"]{background:var(--green)} .seg button.on[data-g="S"]{background:var(--amber)} .seg button.on[data-g="T"]{background:var(--red)}
+.cnt{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:auto}
+
+.tw{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);
+  text-align:left;padding:11px 13px;background:var(--paper);border-bottom:1px solid var(--line2);white-space:nowrap;vertical-align:bottom}
+tbody td{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fbfcfb}
+td.c-id{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--teal-deep);white-space:nowrap}
+td.c-yr{min-width:190px}
+td.c-num{text-align:center;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-wide{min-width:1020px} .t-mid{min-width:840px} .t-small{min-width:620px}
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}
+
+.lv{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;white-space:nowrap}
+.lv1{background:var(--paper2);color:var(--ink2)}
+.lv2{background:#e6edfd;color:var(--blue)}
+.lv3{background:#e4f2e8;color:var(--green)}
+.star{display:inline-block;font-size:11px;font-weight:700;color:var(--amber);background:#fdf3e6;border:1px solid #eed7b6;padding:0 5px;border-radius:4px}
+.star2{display:inline-block;font-size:11px;font-weight:700;color:var(--red);background:#fdeceb;border:1px solid #f0c9c6;padding:0 5px;border-radius:4px}
+.ref{font-family:var(--mono);font-size:11px;color:var(--blue);white-space:nowrap}
+.refp{font-family:var(--mono);font-size:11px;color:var(--teal);white-space:nowrap}
+.dim{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;color:#fff}
+.d1{background:var(--teal)} .d2{background:var(--amber)} .d3{background:var(--blue)} .d4{background:var(--violet)} .d5{background:var(--rose)}
+
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.lcol{border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.lcol h4{font-family:var(--disp);font-weight:800;font-size:14px;padding:11px 14px;border-bottom:1px solid var(--line);border-top:3px solid var(--lc)}
+.lrow{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:12.5px}
+.lrow:last-child{border-bottom:none}
+.lrow b{font-family:var(--mono);font-size:11.5px;color:var(--ink2);flex:none;width:38px}
+.lrow span{color:var(--ink2)}
+
+.crit-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;padding:15px 18px;margin-top:16px;background:var(--paper)}
+.track{flex:1 1 200px;height:7px;background:var(--paper2);border-radius:99px;overflow:hidden;min-width:140px}
+.fill{height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.fill.ok{background:var(--green)}
+.crit-bar b{font-family:var(--mono);font-size:13px;font-weight:600;white-space:nowrap}
+.crit-state{font-size:12.5px;color:var(--ink2)}
+.crit-state.ok{color:var(--green);font-weight:600}
+.cbx{appearance:none;width:18px;height:18px;border:1.5px solid var(--line2);border-radius:4px;cursor:pointer;position:relative;background:var(--white);transition:.15s;vertical-align:middle}
+.cbx:hover{border-color:var(--teal)}
+.cbx:checked{background:var(--green);border-color:var(--green)}
+.cbx:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+tr.done{background:#f4faf5}
+tr.done:hover{background:#eef7f0}
+
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.chart{border:1px solid var(--line);border-radius:9px;padding:18px 20px}
+.chart h4{font-family:var(--disp);font-weight:800;font-size:14.5px;margin-bottom:3px}
+.chart p{font-size:11.5px;color:var(--muted);margin-bottom:14px}
+.brow{display:grid;grid-template-columns:74px 1fr 54px;align-items:center;gap:11px;margin-bottom:9px}
+.brow:last-child{margin-bottom:0}
+.brow em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.btrack{height:9px;background:var(--paper2);border-radius:99px;overflow:hidden}
+.bfill{height:100%;width:0;border-radius:99px;background:var(--bc,var(--teal));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.brow b{font-family:var(--mono);font-size:11.5px;text-align:right;font-variant-numeric:tabular-nums}
+
+footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 0 46px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-start}
+footer p{font-size:12.5px;color:var(--muted);max-width:70ch}
+footer p b{color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--ink);color:#fff;font-size:13px;font-weight:500;
+  padding:11px 20px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;z-index:70}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .figs{grid-template-columns:repeat(2,1fr)}
+  .fig{border-bottom:1px solid var(--line)}
+  .fig:nth-child(2n){border-right:none}
+  .fig:last-child{grid-column:1/-1;border-bottom:none}
+  .ladder,.charts{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  .brand{font-size:13px}
+  .nav .wrap{gap:12px;flex-wrap:wrap;height:auto}
+  .navlinks{order:3;width:100%;margin-left:0;padding-bottom:2px}
+  .nav{height:auto;padding:8px 0}
+  html{scroll-padding-top:110px}
+  header.hero{padding-top:130px}
+  section{padding:56px 0 0}
+  .cnt{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+@media print{
+  .nav,.tools,.toast,.crit-bar .btn,body::before{display:none!important}
+  body{font-size:10px}
+  header.hero{padding-top:0}
+  h1{font-size:26px}
+  .rv{opacity:1;transform:none}
+  .tw{overflow:visible;border:none}
+  table{min-width:0!important;font-size:9px}
+  section{padding:18px 0 0;break-inside:avoid}
+  .figs,.chart,.lcol,.guide,.note{break-inside:avoid}
+  .bfill{transition:none}
+  footer{margin-top:20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">RME <i>/</i> Peta Jalan Puskesmas</a>
+    <div class="navlinks" id="nav">
+      <a href="#s1">Peta Jalan</a><a href="#s2">PSS per Level</a><a href="#s3">Kriteria Level 3</a><a href="#s4">Baseline</a><a href="#s5">Target</a><a href="#s6">Aturan</a><a href="#s7">Perubahan</a>
+    </div>
+    <button class="btn dark" id="print" type="button">Cetak / PDF</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Kementerian Kesehatan RI · Katalog Inisiatif 07 · Draft untuk validasi</div>
+    <h1>Peta Jalan Implementasi RME di Puskesmas <span>2027–2029</span></h1>
+    <p class="hero-lead">Target: <b>100% dari 10.390 puskesmas</b> mengimplementasikan RME dan mencapai <b>Level 3</b>. Dokumen ini menyusun empat lapis kerja: penyiapan, nasional, puskesmas menurut kematangan, serta kab/kota dan vendor. Klaster menentukan kecepatan, bukan tujuan akhir.</p>
+    <div class="meta">
+      <span class="tag">Versi 07 · penyempurnaan 06A</span>
+      <span class="tag">18 Desember 2026</span>
+      <span class="tag">5 paket PSS-P + 4 paket PSS-K</span>
+      <span class="tag hot">Gate PDP berlaku 16 Jan 2027</span>
+      <span class="tag hot">Non-Papua tuntas 2027</span>
+    </div>
+    <div class="figs" id="figs"></div>
+    <div class="guide rv">
+      <h2>Cara membaca dokumen ini</h2>
+      <ol>
+        <li><b>Bagian 1 — Preliminary.</b> Menyiapkan dasar: master data, PMO, rollout, standar aplikasi, API, dan rancangan sistem terpadu (RME-001–006).</li>
+        <li><b>Bagian 2 — Nasional.</b> Yang disediakan pusat: regulasi, anggaran, asesmen, konektivitas, perangkat, aplikasi, dashboard, dan SDM (RME-007–014).</li>
+        <li><b>Bagian 3 — Puskesmas.</b> Tangga kematangan per klaster: Terbatas menempuh Level 1→3, Menengah 2→3, Matang langsung 3 (PSS-P1–P5).</li>
+        <li><b>Bagian 4 — Kab/Kota &amp; vendor.</b> Dijalankan sekali di tingkat daerah/mitra, bukan per puskesmas: standar, regulasi, PKS, helpdesk (PSS-K1–K4).</li>
+      </ol>
+      <div class="legend">
+        <div><span class="lv lv1">Level 1</span> Initial/Performed &nbsp;·&nbsp; <span class="lv lv2">Level 2</span> Managed &nbsp;·&nbsp; <span class="lv lv3">Level 3</span> Defined.</div>
+        <div><span class="star">★</span> langkah prasyarat yang ditarik ke Tahun 1 — bukan klaim level penuh.</div>
+        <div><span class="star2">★²</span> percepatan khusus non-Papua: bridging/pemasangan aplikasi klaster Terbatas dimajukan ke 2027.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="s1">
+  <div class="shead rv">
+    <div class="kick">01 · Peta Jalan</div>
+    <h2 class="st">Empat bagian, satu rangkaian kerja.</h2>
+    <p>Gunakan pencarian untuk menyaring seluruh tabel, atau pilih klaster untuk memfokuskan Bagian 3. Tombol salin menyiapkan tabel lengkap agar siap tempel ke Word atau Excel.</p>
+  </div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Cari inisiatif, PIC, tahun, atau kode RME/PSS…" aria-label="Cari di peta jalan">
+    <div class="seg" id="lens" role="group" aria-label="Pilih klaster">
+      <button data-g="all" class="on" type="button">Semua klaster</button><button data-g="M" type="button">Matang</button><button data-g="S" type="button">Menengah</button><button data-g="T" type="button">Terbatas</button>
+    </div>
+    <span class="cnt" id="cnt"></span>
+    <button class="btn" id="copyAll" type="button">Salin seluruh peta jalan</button>
+  </div>
+  <div id="road"></div>
+</section>
+
+<section id="s2">
+  <div class="shead rv">
+    <div class="kick">02 · Paket PSS per Level</div>
+    <h2 class="st">Lima paket induk, tiga anak tangga.</h2>
+    <p>Setiap paket memuat langkah per level. Ringkasan di bawah menunjukkan tangga yang ditempuh tiap klaster; tabel berikutnya memuat isi langkahnya.</p>
+  </div>
+  <div class="ladder" id="ladder"></div>
+  <div class="tools"><span class="cnt" id="cnt2"></span><button class="btn" id="copyLv" type="button">Salin tabel</button></div>
+  <div id="lvtable"></div>
+  <div class="note" id="lvnote"></div>
+</section>
+
+<section id="s3">
+  <div class="shead rv">
+    <div class="kick">03 · Kriteria Penilaian</div>
+    <h2 class="st">Puskesmas dinyatakan Level 3 bila tujuh aspek ini terbukti.</h2>
+    <p>Usulan kriteria untuk dikunci melalui juknis RME-007 dan diselaraskan dengan instrumen 41 butir. Centang untuk mensimulasikan satu puskesmas; verifikasi akhir tetap melalui berita acara penilaian ulang Dinkes dan dashboard RME-013.</p>
+  </div>
+  <div class="crit-bar">
+    <b id="critNum">0 / 7</b>
+    <div class="track"><div class="fill" id="critFill"></div></div>
+    <span class="crit-state" id="critState">Belum memenuhi Level 3</span>
+    <button class="btn" id="critReset" type="button">Reset</button>
+    <button class="btn" id="copyCrit" type="button">Salin kriteria</button>
+  </div>
+  <div id="crittable"></div>
+  <div class="note">Kriteria aspek 6 dan 7 untuk klaster yang bergantung pada PSS-K4 dinilai dari layanan yang benar-benar diterima puskesmas (log tiket dan pemenuhan SLA per puskesmas), bukan sekadar keberadaan helpdesk nasional. Penilaian ulang dilakukan tahunan melalui RME-001; kenaikan level lebih awal dimungkinkan bila seluruh kriteria aspek terkait lulus.</div>
+</section>
+
+<section id="s4">
+  <div class="shead rv">
+    <div class="kick">04 · Baseline</div>
+    <h2 class="st">Titik awal dari data SATUSEHAT puskesmas.</h2>
+    <p>Sumber: analisis empat file data SATUSEHAT puskesmas (Tahapan, Implementasi, Rinci Resources, Capaian Kelengkapan 2024–2026). Tanggal cut-off data: [isi tanggal tarik data]. Angka usulan untuk divalidasi.</p>
+  </div>
+  <div class="tools"><span class="cnt" id="cnt4"></span><button class="btn" id="copyBase" type="button">Salin tabel</button></div>
+  <div id="basetable"></div>
+  <div class="note"><b>Catatan rekonsiliasi.</b> Terdaftar + API production (9.792) dibanding aktif + terintegrasi belum kirim (9.567 + 254 = 9.821) berselisih 29 puskesmas. Perlu rekonsiliasi master data sebelum baseline dikunci, selaras RME-001 pada persiapan Q4 2026. Persentase pada baris Papua dihitung terhadap 767 puskesmas Papua, bukan total nasional.</div>
+</section>
+
+<section id="s5">
+  <div class="shead rv">
+    <div class="kick">05 · Target Nasional</div>
+    <h2 class="st">Target capaian per tahun.</h2>
+    <p>Dua tangga utama ditampilkan sebagai grafik agar jarak yang harus ditempuh terlihat jujur — terutama setelah baseline aktif dikoreksi.</p>
+  </div>
+  <div class="charts" id="charts"></div>
+  <div class="tools"><span class="cnt" id="cnt5"></span><button class="btn" id="copyTgt" type="button">Salin tabel</button></div>
+  <div id="tgttable"></div>
+  <div class="note"><ul>
+    <li>Sumber angka awal: analisis empat file data SATUSEHAT puskesmas. Tanggal cut-off: [isi]. Seluruh angka target adalah usulan awal.</li>
+    <li><b>Definisi.</b> "Aktif mengirim" = mengirim data minimal sekali dalam 3 bulan terakhir, selaras kategori "berhenti mengirim &gt;3 bulan" pada Baseline. "Mengirim pada bulan berjalan" adalah indikator bulanan terpisah; keduanya ditampilkan berbeda di dashboard RME-013.</li>
+    <li>Target 2027 ≥96% aktif mensyaratkan sekitar <b>99,3% puskesmas non-Papua aktif</b> bila Papua mencapai 55%. Karena itu kohort Terbatas non-Papua yang belum aktif dimajukan ke 2027 (★²). Target Papua 2028 dinaikkan menjadi ≥87% agar target nasional ≥99% tercapai secara aritmetika.</li>
+    <li>100% terdaftar + API production di Papua pada 2027 ambisius (baru 359 dari 767 terdaftar); dapat digeser ke 2028 bila hasil RME-009 menunjukkan kendala besar. Keputusan ditetapkan pada evaluasi semester 1 2027.</li>
+    <li>Kelengkapan resource dihitung terhadap paket resource yang ditetapkan pada RME-007. Level 4 mencakup hasil asesmen puskesmas yang semula tidak diketahui.</li>
+  </ul></div>
+</section>
+
+<section id="s6">
+  <div class="shead rv">
+    <div class="kick">06 · Aturan Main</div>
+    <h2 class="st">Definisi, gate, dan legenda yang mengikat semua klaster.</h2>
+    <p>Aturan ini menjaga agar target nasional dan jadwal puskesmas tetap nyambung, serta capaian level dapat dibuktikan.</p>
+  </div>
+  <div class="tools"><span class="cnt" id="cnt6"></span><button class="btn" id="copyRule" type="button">Salin tabel</button></div>
+  <div id="ruletable"></div>
+</section>
+
+<section id="s7">
+  <div class="shead rv">
+    <div class="kick">07 · Catatan Perubahan</div>
+    <h2 class="st">Yang berubah dari 06A ke 07.</h2>
+    <p>Struktur empat bagian 06A dipertahankan. Sepuluh perubahan di bawah mengadopsi hasil reviu perbandingan dan perapian teknis.</p>
+  </div>
+  <div class="tools"><span class="cnt" id="cnt7"></span><button class="btn" id="copyChg" type="button">Salin tabel</button></div>
+  <div id="chgtable"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Draf v0.7 · 18 Desember 2026 · Kementerian Kesehatan RI.</b> Seluruh angka target, jadwal, dan PIC adalah usulan awal untuk divalidasi bersama PMO. Angka "aktif berkelanjutan" merupakan koreksi atas indikator "pernah mengirim" dan masih menunggu konfirmasi sumber data.</p>
+    <button class="btn" id="toTop" type="button">Kembali ke atas</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+var PRE=[
+["RME-001","2.1","Perencanaan Kegiatan dan Tim Percepatan","Pemetaan dan klasterisasi kesiapan seluruh puskesmas bersama Dinkes dan tim puskesmas","Master data 10.390 puskesmas: tingkat kematangan baseline + status kirim SATUSEHAT (belum mulai 569; terintegrasi belum kirim 254; berhenti kirim 555).\nInstrumen final disiapkan Q4 2026; selesai semester 1 2027. Satu instrumen dengan RME-009.","Penilaian ulang tahunan bersama Dinkes; berita acara capaian level per puskesmas (lihat bagian 03); hasil masuk dashboard RME-013.","Penilaian ulang tahunan; verifikasi akhir 100% puskesmas Level 3; berita acara final.","Kemenkes, Puskesmas, Dinkes Kab/Kota"],
+["RME-002","1.2","Perencanaan Kegiatan dan Tim Percepatan","Pembentukan PMO Nasional dan Tim Percepatan Provinsi","Persiapan SK & personel mulai Q4 2026; PMO nasional aktif dan 38 tim percepatan provinsi terbentuk semester 1 2027.","–","–","Kemenkes, Dinkes Provinsi"],
+["RME-003","5.2, 5.3","Perencanaan Kegiatan dan Tim Percepatan","Rolling out ke puskesmas sesuai kondisi puskesmas","1. Non-Papua: 100% terdaftar & terintegrasi (API production); ≥90% dari 555 berhenti kirim kembali aktif; kohort belum aktif (termasuk klaster Terbatas) dimajukan ke 2027 (★², lihat PSS-P3).\n2. Papua (767): 100% terdaftar + API production dan dapat mengirim ≥55%; dapat digeser ke 2028 bila asesmen RME-009 menunjukkan kendala besar (konektivitas, aplikasi offline RME-012).","1. Non-Papua: 100% puskesmas yang berhenti kirim kembali aktif.\n2. Papua: mengirim data ≥87%.","Papua: mengirim data 100%.","Puskesmas, Dinkes Kab/Kota, vendor, Kemenkes"],
+["RME-004","4.1","Aplikasi, Data & Interoperabilitas","Pembaruan aplikasi pengelola RME dengan standar variabel yang ditetapkan","Pengujian interoperabilitas seluruh vendor SIMPUS aktif (jumlah vendor & aplikasi lulus uji dilaporkan); reviu aplikasi RME/SIMPUS; penguatan validator terminologi/kode (ICD-10, LOINC, KFA).","Aplikasi belum lulus uji diperbarui; kelulusan uji menjadi syarat integrasi (selaras PSS-K1 & PSS-K3).","Pembaruan & pengujian berkala mengikuti perubahan standar.","Kemenkes, vendor"],
+["RME-005","4.3","Aplikasi, Data & Interoperabilitas","Membangun API ke SATUSEHAT dan antar aplikasi untuk kelengkapan resource/indikator","Paket resource inti & lanjutan ditetapkan pada RME-007 (lanjutan hanya untuk puskesmas dengan layanan terkait).\nRata-rata kelengkapan resource ≥65%; puskesmas berkelengkapan ≥75%: ≥35%.","Rata-rata ≥80%; puskesmas ≥75%: ≥65%; 100% puskesmas yang mengirim sudah kirim paket inti; resource lanjutan mulai dikirim oleh puskesmas dengan layanan terkait.","Rata-rata ≥90%; puskesmas ≥75%: ≥90%; resource lanjutan tersedia di 100% puskesmas dengan layanan terkait.","Kemenkes, vendor, Dinkes Kab/Kota"],
+["RME-006","4.4","Aplikasi, Data & Interoperabilitas","Menyusun rancangan Sistem Informasi Puskesmas Terpadu","Rancangan arsitektur & peta integrasi disetujui (mendahului pengembangan aplikasi pada RME-012).","Rancangan disesuaikan berdasarkan hasil uji coba aplikasi standar nasional (RME-012).","–","Kemenkes (tim SATUSEHAT, Pusdatin), vendor"]
+];
+var NAS=[
+["RME-007","1.1","D1 Tata Kelola & D2 Pendanaan","Penyusunan regulasi, definisi operasional 100% RME, paket resource minimum per jenis puskesmas, dan anggaran tahunan","Juknis/SK terbit semester 1: definisi 100% RME, definisi operasional kelengkapan resource & aktif mengirim, paket resource minimum; regulasi daerah di 38 provinsi; usulan anggaran 2028 (DAK, BOK, APBD, BLUD) masuk siklus perencanaan 2027; kebutuhan 2027 dipenuhi melalui realokasi/refocusing anggaran berjalan.","Anggaran 2029 tertetapkan; regulasi daerah di kab/kota (selaras PSS-K2).","Usulan anggaran O&M pasca 2029 diajukan (selaras RME-008).","Kemenkes (tim SATUSEHAT, Ditjen Kesehatan Primer), Kemendagri, Bappenas, Kemenkeu"],
+["RME-008","6.2","D1 Tata Kelola & D2 Pendanaan","Evaluasi capaian tengah & akhir periode serta penyiapan keberlanjutan (anggaran O&M, SLA, pemanfaatan data untuk kebijakan)","–","Laporan evaluasi tengah periode & rekomendasi; usulan anggaran O&M pasca 2029 disiapkan; rekap berita acara capaian level (RME-001).","Laporan evaluasi akhir; transisi ke operasional rutin; data dipakai untuk kebijakan; verifikasi akhir Level 3.","Kemenkes, Bappenas, Kemenkeu"],
+["RME-009","2.2","D4 Infrastruktur TI","Penilaian kesiapan puskesmas prioritas (internet, listrik, perangkat)","100% puskesmas Level 4, internet tidak diketahui, dan Papua ter-asesmen (satu instrumen dengan RME-001); rencana aksi per puskesmas.","–","–","Kemenkes, Dinkes Kab/Kota, Puskesmas"],
+["RME-010","3.1","D4 Infrastruktur TI","Penyediaan konektivitas internet bagi puskesmas tanpa atau berinternet lemah","Status internet 100% diketahui (296 → 0, selaras RME-009); Level 4 (743 + hasil asesmen) → ≤500; prioritaskan non-Papua belum aktif (dukung ★²).","Level 4 → ≤150; Level 3 (1.472) ditingkatkan bertahap.","Level 4 → 0; peningkatan Level 3 berlanjut menuju target akhir yang ditetapkan Kemenkes bersama Komdigi/BAKTI setelah asesmen RME-009 (usulan).","Komdigi/BAKTI, Kemenkes, Pemda"],
+["RME-011","3.2","D4 Infrastruktur TI","Pemenuhan listrik & perangkat minimum (PC/laptop, UPS, LAN, listrik cadangan)","Standar minimum perangkat, listrik, konektivitas ditetapkan (selaras RME-007); pemenuhan tahap 1 untuk prioritas (Level 4, Papua, 3T) sesuai jumlah hasil RME-009; prioritaskan kohort ★².","100% puskesmas sasaran hasil asesmen RME-009 memenuhi standar minimum.","–","PLN, Pemda, Dinkes Kab/Kota"],
+["RME-012","4.2","D3 Integrasi","Pengembangan aplikasi RME standar nasional (mode offline) & konektor resource lanjutan","Aplikasi siap dan mulai dipasang — prioritaskan puskesmas non-Papua tanpa aplikasi (★²); konektor tahap 1: resource indikator ILP/CKG (mis. Immunization, EpisodeOfCare).","Aplikasi terpasang di puskesmas tanpa aplikasi; seluruh konektor tersedia (tahap 2: Specimen, DiagnosticReport, MedicationStatement, ImagingStudy, NutritionOrder).","Pemeliharaan & penyempurnaan konektor; adopsi resource lanjutan 100% (selaras RME-005).","Kemenkes, vendor"],
+["RME-013","6.1","D3 Integrasi","Dashboard monitoring terpadu, peringatan dini puskesmas berhenti kirim, dan audit kualitas data","Dashboard nasional–provinsi–kab/kota live; refresh mingguan (harian bila data tersedia); peringatan dini berjenjang 7/14/30 hari dengan eskalasi ke Dinkes; tindak lanjut ≤30 hari; baseline kirim bulan berjalan ditetapkan.","Aktif (≥1 kirim dalam 3 bulan terakhir) ≥99% dan kirim bulan berjalan ≥98%; audit sampling tiap semester; data valid ≥95%; rekap capaian Level 3 per puskesmas.","Aktif 100% dan kirim bulan berjalan ≥98%; audit semester berlanjut; data valid ≥95%; rekap verifikasi akhir Level 3.","Kemenkes (tim SATUSEHAT), Dinkes Provinsi, Dinkes Kab/Kota"],
+["RME-014","5.1","D5 Kesiapan SDM","Pelatihan & pendampingan tim RME puskesmas (helpdesk), penyesuaian SOP layanan, dan insentif kinerja","Tim RME ditetapkan di 10.390 puskesmas (SK, selaras PSS-P1); helpdesk nasional aktif; pelatihan berjenjang dimulai (target tenaga terlatih per kategori ditetapkan Kemenkes); SOP alur layanan disusun.","SOP alur layanan berlaku di semua puskesmas; pelatihan & pendampingan berlanjut; skema insentif kinerja ditetapkan.","100% puskesmas punya ≥2 tenaga terlatih (≥20.780 tenaga); skema insentif kinerja diterapkan.","Kemenkes (Ditjen Nakes/Bapelkes), Dinkes Provinsi, Dinkes Kab/Kota"]
+];
+var P1=["Penguatan tata kelola penggunaan RME di puskesmas","Pemenuhan pendanaan TIK puskesmas","Penataan aplikasi & integrasi data puskesmas ke SATUSEHAT","Penguatan infrastruktur pendukung RME puskesmas","Peningkatan kapabilitas SDMK pengguna RME"];
+var PDIM=["D1 Tata Kelola","D2 Pendanaan","D3 Integrasi","D4 Infrastruktur","D5 Kesiapan SDM"];
+var PPIC=["Puskesmas, Dinkes Kab/Kota","Puskesmas, Dinkes Kab/Kota, Bappeda","Puskesmas, vendor SIMPUS, Dinkes Kab/Kota","Puskesmas, tim teknis, vendor","Puskesmas, Dinkes Kab/Kota, vendor"];
+var PRME=["RME-013, RME-014","RME-007, RME-011","RME-001, 003, 004, 005, 012","RME-009, RME-010, RME-011","RME-014"];
+var PASAL=["PSS-02, 08, 15, 17","PSS-03, 09, 21","PSS-04, 05, 11, 12, 22","PSS-06, 13","PSS-07, 14"];
+var L3TXT=[
+"Level 3: Penataan alur kerja klinis berbasis RME & pengaktifan audit trail bersama tenaga medis, Dinkes, vendor.",
+"Level 3: Penyusunan proyeksi kebutuhan pendanaan TIK multi-tahun bersama Dinkes & Bappeda.",
+"★ Level 3: Penyelarasan variabel wajib & master data (termasuk NIK/ID) ke standar SATUSEHAT bersama tim data Dinkes & vendor.",
+"Level 3: Dukungan teknis & respons gangguan ber-SLA melalui PSS-K4 (bukti: log tiket/SLA per puskesmas).",
+"Level 3: Helpdesk ber-SLA melalui PSS-K4 (bukti: log tiket/SLA per puskesmas)."
+];
+var L2TXT=[
+"Level 2: Penetapan SK penugasan tim RME & admin bersama Dinkes dan kepala puskesmas.",
+"Level 2: Penganggaran rutin TIK dalam RKA/RBA bersama tim perencanaan & keuangan puskesmas.",
+"Level 2: Bridging API SATUSEHAT & P-Care serta offline-sync bersama vendor, atau pemasangan aplikasi RME standar nasional bagi puskesmas tanpa aplikasi.",
+"Level 2: Pemeliharaan preventif terjadwal, termasuk backup, failover, dan uji restore.",
+"Level 2: Bimtek berjenjang & dokumentasi pelatihan petugas."
+];
+var L1TXT=[
+"Level 1: Penerapan hak akses individual pengguna bersama admin SIMPUS & vendor.",
+"Level 1: Penetapan mekanisme pendanaan insidental bersama Dinkes & tim keuangan puskesmas.",
+"Level 1: Pendataan aplikasi (versi, server, kode lokal) & pemetaan titik input ganda bersama tim TI, vendor, petugas pendaftaran.",
+"Level 1: Pemeriksaan infrastruktur, konektivitas, kelistrikan, dan kapasitas UPS/genset.",
+"Level 1: Pemetaan kapabilitas SDMK (literasi digital & admin teknis) bersama Dinkes dan kepala puskesmas."
+];
+function pssRow(i,a,b,c){return ["PSS-P"+(i+1),PDIM[i],P1[i],a,b,c,PPIC[i],PRME[i],PASAL[i]];}
+var GRP=[
+{k:"M",name:"Kelompok Kesiapan Matang",sub:"Menuju Level 3 — verifikasi & penguatan; mendampingi klaster lain di wilayahnya.",c:"var(--green)",bg:"#f2f9f4",
+ rows:[0,1,2,3,4].map(function(i){return pssRow(i,L3TXT[i]+(i===0?" Verifikasi & berita acara Level 3.":""),"–","–");})},
+{k:"S",name:"Kelompok Kesiapan Menengah",sub:"Menuju Level 3 dalam dua tahun.",c:"var(--amber)",bg:"#fdf8f0",
+ rows:[0,1,2,3,4].map(function(i){
+  var a=L2TXT[i],b=L3TXT[i];
+  if(i===2){a=L2TXT[2]+"\n★ Level 3: Penyelarasan variabel wajib & master data (NIK/ID) ke standar SATUSEHAT.";b="–";}
+  if(i===0){b=L3TXT[0]+" Verifikasi & berita acara Level 3.";}
+  return pssRow(i,a,b,"–");})},
+{k:"T",name:"Kelompok Kesiapan Terbatas",sub:"Menuju Level 3 dalam tiga tahun; Papua menyusul pada 2028–2029.",c:"var(--red)",bg:"#fdf4f3",
+ rows:[0,1,2,3,4].map(function(i){
+  var a=L1TXT[i],b=L2TXT[i],c=L3TXT[i];
+  if(i===0){a=L1TXT[0]+"\n★ Level 2: Penetapan SK penugasan tim RME & admin bersama Dinkes dan kepala puskesmas.";b="–";c=L3TXT[0]+" Verifikasi & berita acara Level 3.";}
+  if(i===2){
+    a=L1TXT[2]+"\n★ Level 3: Penyelarasan variabel wajib & master data (NIK/ID) ke standar SATUSEHAT.\n★² Khusus non-Papua belum aktif: Level 2 (bridging/pemasangan aplikasi) dimajukan ke 2027 dengan dukungan RME-010/011/012.";
+    b="Level 2: Bridging API SATUSEHAT & P-Care serta offline-sync bersama vendor, atau pemasangan aplikasi RME standar nasional (Papua & sisa yang belum tuntas).";
+    c="Pemantapan integrasi; verifikasi Level 3.";}
+  return pssRow(i,a,b,c);})}
+];
+var KROW=[
+["PSS-K1","D1, D3","Tata Kelola; Integrasi","Standar minimum fungsi SIMPUS & pembinaan teknis vendor untuk interoperabilitas SATUSEHAT","Standar minimum fungsi, kelengkapan, dan interoperabilitas SIMPUS ditetapkan; pembinaan teknis vendor dimulai (mendahului bridging API pada PSS-P3 Level 2).","Pembinaan teknis vendor berlanjut.","Pembinaan berlanjut; standar diperbarui bila diperlukan.","Kemenkes, Dinkes Kab/Kota, vendor","RME-004, 005, 007","PSS-16, 10"],
+["PSS-K2","D1","Tata Kelola","Regulasi daerah tata kelola data (pemusatan entri ke SIMPUS, kewajiban integrasi) & kebijakan penghentian bertahap aplikasi program daerah","Regulasi daerah terbit di 38 provinsi (selaras RME-007); penyusunan kebijakan penghentian bertahap aplikasi program daerah dimulai.","Regulasi & kebijakan penghentian bertahap diterbitkan di kab/kota.","Penghentian bertahap berjalan; evaluasi kepatuhan.","Pemda, Dinkes Provinsi, Dinkes Kab/Kota, bagian hukum","RME-007","PSS-19, 18"],
+["PSS-K3","D1","Tata Kelola","PKS vendor (klausul kepemilikan data, DPA/NDA sesuai UU PDP & PP 33/2026) dan evaluasi kinerja vendor SIMPUS","PKS dengan klausul kepemilikan data dan DPA/NDA ditandatangani sebelum bridging API dimulai (PP 33/2026 berlaku 16 Januari 2027).","Evaluasi kinerja vendor tahunan.","Evaluasi kinerja vendor tahunan.","Dinkes Kab/Kota, bagian hukum, vendor","RME-004, 013","PSS-20, 15"],
+["PSS-K4","D4, D5","Infrastruktur; Kesiapan SDM","Pengoperasian helpdesk & respons gangguan ber-SLA","Helpdesk nasional aktif (RME-014); jalur eskalasi puskesmas–Dinkes–vendor ditetapkan.","Helpdesk & respons gangguan ber-SLA berjalan di kab/kota; log tiket per puskesmas terdokumentasi.","SLA dievaluasi; bukti layanan per puskesmas (log tiket/SLA) menjadi bukti Level 3 PSS-P4/P5; transisi ke operasional rutin.","Kemenkes, Dinkes Kab/Kota, vendor, penyedia internet","RME-011, 014","PSS-23, 24"]
+];
+var LV=[
+["PSS-P1","D1","Tata Kelola",P1[0],"Penerapan hak akses individual pengguna bersama admin SIMPUS & vendor","★ Penetapan SK penugasan tim RME & admin bersama Dinkes dan kepala puskesmas","Penataan alur kerja klinis berbasis RME & pengaktifan audit trail data RME bersama tenaga medis, Dinkes, vendor","RME-013, RME-014"],
+["PSS-P2","D2","Pendanaan",P1[1],"Penetapan mekanisme pendanaan insidental bersama Dinkes & tim keuangan puskesmas","Penganggaran rutin TIK dalam RKA/RBA bersama tim perencanaan & keuangan puskesmas","Penyusunan proyeksi kebutuhan pendanaan TIK multi-tahun bersama Dinkes & Bappeda","RME-007, RME-011"],
+["PSS-P3","D3","Integrasi: Aplikasi, Data, Interoperabilitas",P1[2],"Pendataan aplikasi (versi, server, kode lokal) & pemetaan titik input ganda bersama tim TI, vendor, petugas pendaftaran","Pengembangan bridging API SATUSEHAT & P-Care serta offline-sync bersama vendor, atau pemasangan aplikasi RME standar nasional bagi puskesmas tanpa aplikasi. ★² Khusus Terbatas non-Papua belum aktif: dimajukan ke 2027.","★ Penyelarasan variabel wajib & master data (termasuk NIK/ID) ke standar SATUSEHAT bersama tim data Dinkes & vendor","RME-001, 003, 004, 005, 012"],
+["PSS-P4","D4","Infrastruktur",P1[3],"Pemeriksaan infrastruktur, konektivitas, kelistrikan, dan kapasitas UPS/genset","Pemeliharaan preventif terjadwal, termasuk backup, failover, dan uji restore","Dukungan teknis & respons gangguan melalui layanan ber-SLA (PSS-K4); bukti: log tiket/SLA per puskesmas","RME-009, RME-010, RME-011"],
+["PSS-P5","D5","Kesiapan SDM",P1[4],"Pemetaan kapabilitas SDMK (literasi digital & admin teknis) bersama Dinkes dan kepala puskesmas","Pelaksanaan bimtek berjenjang & dokumentasi pelatihan petugas","Dukungan helpdesk ber-SLA melalui layanan dukungan (PSS-K4); bukti: log tiket/SLA per puskesmas","RME-014"]
+];
+var CRIT=[
+["Tata kelola","D1","SK tim RME berlaku; akun individual per pengguna; audit trail aktif dan dipantau.","SK, konfigurasi aplikasi, log audit","Dinkes Kab/Kota + tim RME","PSS-P1"],
+["Pendanaan","D2","Anggaran TIK rutin dalam RKA/RBA tahun berjalan + proyeksi O&M multi-tahun disahkan.","RKA/RBA, dokumen proyeksi","Dinkes + Bappeda","PSS-P2"],
+["Integrasi","D3","Paket resource inti terkirim ke SATUSEHAT production setiap bulan (transaksi bermakna sesuai juknis RME-007); bridging/offline-sync berfungsi.","Dashboard SATUSEHAT, uji kirim","Tim data Dinkes + Kemenkes","PSS-P3"],
+["Kualitas data","D3","Variabel wajib & NIK selaras standar; lolos validator ≥95%.","Validator, audit sampling","Tim data Dinkes / Kemenkes","PSS-P3"],
+["Layanan","D1","SOP RME berlaku di semua unit; entri tunggal; aplikasi lama disuntik-mati bertahap sesuai PSS-K2.","SK SOP, kebijakan sunset, observasi alur","Dinkes + manajemen puskesmas","PSS-P1, PSS-K2"],
+["SDM","D5","≥2 tenaga terlatih; helpdesk ber-SLA dapat dihubungi dan merespons.","Sertifikat pelatihan, log tiket per puskesmas","Dinkes / Bapelkes","PSS-P5, PSS-K4"],
+["Keandalan","D4","Pemeliharaan terjadwal; backup & uji restore terakhir lulus; gangguan ditangani sesuai SLA.","Jadwal, berita acara uji restore, log SLA","Tim teknis + Dinkes","PSS-P4, PSS-K4"]
+];
+var BASE=[
+["Total puskesmas","10.390","100,0%",""],
+["Terdaftar + API production","9.792","94,2%",""],
+["Aktif mengirim data","9.567","92,1%","Perlu konfirmasi definisi: apakah sudah mengeluarkan yang berhenti kirim >3 bulan (lihat baris skenario)."],
+["Belum mulai (belum terdaftar dan belum mengirim)","569","5,5%",""],
+["Terintegrasi tetapi belum mengirim","254","2,4%",""],
+["Berhenti mengirim >3 bulan","555","5,3%",""],
+["Internet Level 4 (tanpa akses)","743","7,2%",""],
+["Level akses internet tidak diketahui","296","2,8%",""],
+["Internet Level 3","1.472","14,2%","Bersumber dari RME-010 pada peta jalan."],
+["Puskesmas di 6 provinsi Papua","767","7,4%",""],
+["Puskesmas Papua terdaftar","359","46,8%*","*Terhadap 767 puskesmas Papua."],
+["Puskesmas Papua yang mengirim data","235","30,6%*","*Terhadap 767 puskesmas Papua."],
+["Skenario: aktif mengirim bila 555 berhenti kirim sudah termasuk dalam 9.567","9.012","86,7%","Bila 9.567 ternyata berarti pernah mengirim, baris ini menjadi titik awal aktif sebenarnya dan target Akhir 2027 perlu ditinjau."]
+];
+var TGT=[
+["Terdaftar + API production","94,2%","100%","100%","100%","5.2, 5.3","RME-003"],
+["Aktif mengirim data (≥1 kirim dalam 3 bulan terakhir)","92,1% (skenario 86,7%)","≥96%","≥99%","100%","5.2, 5.3, 6.1","RME-003, RME-013"],
+["Mengirim pada bulan berjalan","belum terukur","baseline ditetapkan","≥98%","≥98%","6.1","RME-013"],
+["Papua aktif mengirim","30,6%","≥55%","≥87%","100%","5.3","RME-003"],
+["Puskesmas internet Level 4","743","≤500","≤150","0","3.1","RME-010"],
+["Puskesmas level internet tidak diketahui","296","0","0","0","2.2","RME-009"],
+["Rata-rata kelengkapan resource","53,7%","≥65%","≥80%","≥90%","4.3","RME-005"],
+["Puskesmas berkelengkapan ≥75%","14,1%","≥35%","≥65%","≥90%","4.3","RME-005"],
+["Puskesmas terverifikasi Level 3 (berita acara)","baseline RME-001","Klaster Matang 100%","+ Klaster Menengah 100%","100% seluruh puskesmas","2.1, 6.1, 6.2","RME-001, RME-008, RME-013"]
+];
+var RULE=[
+["Definisi aktif mengirim","Mengirim data minimal sekali dalam 3 bulan terakhir. Indikator bulanan terpisah: mengirim pada bulan berjalan (target ≥98% pada 2028–2029). Keduanya ditampilkan berbeda di dashboard RME-013."],
+["Definisi level kematangan","Level 1 = Initial/Performed; Level 2 = Managed; Level 3 = Defined. Selaras instrumen 41 butir yang dipetakan ke regulasi dan COBIT 2019. Kriteria lulus Level 3 ada pada bagian 03."],
+["★ Langkah prasyarat","Ditarik ke Tahun 1 karena menopang target RME: P3-Level 3 (penyelarasan variabel & master data) untuk Menengah & Terbatas; P1-Level 2 (SK tim) untuk Terbatas. ★ adalah prasyarat kerja, bukan klaim level penuh; capaian level tetap dinilai setelah seluruh langkah level terkait tuntas."],
+["★² Percepatan non-Papua","P3-Level 2 klaster Terbatas non-Papua yang belum aktif wajib tuntas 2027, dengan dukungan RME-010/011/012. Alasan: target 2027 ≥96% aktif mensyaratkan sekitar 99,3% non-Papua aktif. Jadwal 2028 untuk Terbatas hanya berlaku bagi Papua dan sisa yang belum tuntas."],
+["Gate PDP sebelum bridging","PSS-K1 (standar minimum) dan PSS-K3 (PKS + DPA/NDA) wajib tuntas sebelum bridging API (P3-Level 2) dimulai. PP 33/2026 sebagai pelaksana UU PDP berlaku 16 Januari 2027."],
+["Tahun 0 (Q4 2026)","Persiapan yang bisa dimulai sekarang: SK & personel PMO (RME-002), instrumen asesmen final (RME-001/009), rekonsiliasi master data (selisih 29 puskesmas), realokasi/refocusing anggaran 2027, dan pengawalan usulan anggaran 2028 masuk siklus perencanaan 2027."],
+["Verifikasi capaian level","Penilaian ulang tahunan oleh Dinkes Kab/Kota menggunakan kriteria pada bagian 03; hasil dituangkan dalam berita acara per puskesmas, divalidasi PMO, dan direkap di dashboard RME-013 (RME-001, RME-008). Bukan klaim mandiri."],
+["Kenaikan lebih awal","Jadwal bersifat indikatif: puskesmas yang lolos penilaian ulang Dinkes lebih awal dapat langsung naik ke tahap berikutnya."],
+["Bukti Level 3 P4/P5","Dipenuhi melalui layanan PSS-K4; bukti adalah layanan yang benar-benar diterima puskesmas (log tiket & pemenuhan SLA per puskesmas), bukan sekadar keberadaan helpdesk nasional."],
+["Legenda ID Instrumen","Angka pada kolom ID Instrumen (mis. 2.1, 4.3, 6.1) merujuk butir instrumen asesmen 41 butir yang dipetakan ke regulasi dan COBIT 2019. Pemetaan lengkap dilampirkan terpisah; konfirmasi penomoran final sebelum publikasi."],
+["Legenda kolom PSS","Mendukung RME = inisiatif nasional yang ditopang paket ini. Asal PSS (v06) = kode lama pada Katalog_Inisiatif-06 yang dilebur ke paket ini."]
+];
+var CHG=[
+["1","Bagian baru: Kriteria Level 3 (7 aspek, kriteria lulus, bukti verifikasi, verifikator).","06A mendefinisikan level lewat aktivitas; tanpa kriteria lulus dan bukti, target Level 3 rawan klaim mandiri.","Bagian 03"],
+["2","Verifikasi capaian level diberi output dan pemilik: berita acara tahunan Dinkes, divalidasi PMO, rekap di dashboard.","Catatan penilaian ulang Dinkes di 06A belum punya output dan jadwal.","RME-001 (2028–2029), RME-008, RME-013; bagian 06"],
+["3","★² baru: P3-Level 2 Terbatas non-Papua belum aktif dimajukan ke 2027; prioritas dukungan RME-010/011/012.","Target 2027 ≥96% menuntut sekitar 99,3% non-Papua aktif, sementara bridging Terbatas di 06A baru 2028.","PSS-P3 Terbatas; RME-003/010/011/012; bagian 05"],
+["4","Keterangan ★ diperjelas: prasyarat kerja, bukan klaim level penuh.","P3-Level 3 ditarik mendahului Level 2; asesor perlu membaca ini sebagai urutan kerja, bukan capaian level.","Catatan Bagian 3; bagian 02; bagian 06"],
+["5","Dashboard: refresh mingguan/harian dan peringatan berjenjang 7/14/30 hari dengan eskalasi Dinkes.","Refresh bulanan dengan tindak lanjut ≤30 hari bisa memakan sekitar 60 hari; sulit menahan ≥98% kirim bulan berjalan.","RME-013 (2027)"],
+["6","Tahun 0 (Q4 2026): persiapan PMO, instrumen, rekonsiliasi master data, realokasi anggaran.","Siklus anggaran 2027 sudah terkunci; pekerjaan administratif murah tidak perlu menunggu 2027.","RME-001/002/007; bagian 06"],
+["7","Bukti Level 3 P4/P5: log tiket/SLA per puskesmas, bukan sekadar helpdesk nasional ada.","Capaian level harus mencerminkan layanan yang benar-benar diterima puskesmas.","PSS-P4/P5; PSS-K4; bagian 03"],
+["8","Baseline: tambah Papua terdaftar 359 (46,8%), catatan rekonsiliasi selisih 29, placeholder tanggal cut-off, sumber formal.","Transparansi baseline; catatan unggahan diganti sitasi formal.","Bagian 04"],
+["9","Target Nasional: tambah baris mengirim pada bulan berjalan dan puskesmas terverifikasi Level 3; definisi aktif dipisah dari indikator bulanan.","Menyelaraskan target dengan RME-013 dan kriteria Level 3; menghindari rancu indikator.","Bagian 05"],
+["10","Perapian: istilah Kesiapan konsisten (Matang/Menengah/Terbatas), kolom kosong diberi tanda –, catatan jadi satu blok, penomoran bagian konsisten.","Konsistensi dan keterbacaan dokumen.","Seluruh dokumen"]
+];
+var FIGS=[
+["10.390","Total puskesmas","Seluruh Indonesia","a"],
+["86,7%","Aktif berkelanjutan","9.012 — koreksi dari 92,1%","b"],
+["555","Berhenti kirim >3 bulan","Target reaktivasi RME-003","c"],
+["767","Puskesmas Papua","Baru 30,6% mengirim","d"],
+["2029","Seluruh klaster Level 3","Dibuktikan, bukan diklaim",""]
+];
+var LADDER=[
+{n:"Matang",c:"var(--green)",r:[["2027","Level 3 seluruh paket — verifikasi & penguatan"],["2028","—"],["2029","—"]]},
+{n:"Menengah",c:"var(--amber)",r:[["2027","Level 2 + ★ Level 3 pada P3"],["2028","Level 3 seluruh paket"],["2029","—"]]},
+{n:"Terbatas",c:"var(--red)",r:[["2027","Level 1 + ★ L2 (P1), ★ L3 (P3), ★² L2 non-Papua (P3)"],["2028","Level 2 seluruh paket"],["2029","Level 3 seluruh paket"]]}
+];
+var CHART=[
+{t:"Aktif mengirim — nasional",s:"Awal memakai skenario terkoreksi 86,7%",c:"var(--teal)",d:[["Awal 2026",86.7,"86,7%"],["Akhir 2027",96,"≥96%"],["Akhir 2028",99,"≥99%"],["Akhir 2029",100,"100%"]]},
+{t:"Aktif mengirim — Papua",s:"Tangga 55 → 87 → 100 agar nasional tercapai",c:"var(--amber)",d:[["Awal 2026",30.6,"30,6%"],["Akhir 2027",55,"≥55%"],["Akhir 2028",87,"≥87%"],["Akhir 2029",100,"100%"]]}
+];
+
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function fmt(s){
+  var t=esc(s);
+  t=t.replace(/\n/g,"<br>");
+  t=t.replace(/★²/g,'<span class="star2">★²</span>');
+  t=t.replace(/★(?!²)/g,'<span class="star">★</span>');
+  t=t.replace(/\bLevel ([123])\b/g,'<span class="lv lv$1">Level $1</span>');
+  t=t.replace(/\bRME-(\d{3})\b/g,'<span class="ref">RME-$1</span>');
+  t=t.replace(/\bPSS-([PK]\d)\b/g,'<span class="refp">PSS-$1</span>');
+  t=t.replace(/\bPSS-(\d{2})\b/g,'<span class="refp">PSS-$1</span>');
+  t=t.replace(/\bD([1-5])\b/g,'<span class="dim d$1">D$1</span>');
+  return t;
+}
+function tbl(head,rows,cls,yearCols,numCols){
+  var h='<div class="tw"><table class="'+(cls||"")+'"><thead><tr>';
+  head.forEach(function(x){h+="<th>"+esc(x)+"</th>";});
+  h+="</tr></thead><tbody>";
+  if(!rows.length){h+='<tr><td colspan="'+head.length+'"><div class="empty">Tidak ada baris yang cocok dengan pencarian.</div></td></tr>';}
+  rows.forEach(function(r){
+    h+="<tr>";
+    r.forEach(function(c,i){
+      var cl=i===0?"c-id":(yearCols&&yearCols.indexOf(i)>=0?"c-yr":(numCols&&numCols.indexOf(i)>=0?"c-num":""));
+      h+="<td"+(cl?' class="'+cl+'"':"")+">"+fmt(c)+"</td>";
+    });
+    h+="</tr>";
+  });
+  return h+"</tbody></table></div>";
+}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2300);}
+function copyTable(head,rows,title){
+  var h='<table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11pt"><caption style="font-weight:bold;font-size:13pt;padding:6px">'+esc(title)+"</caption><thead><tr>";
+  head.forEach(function(x){h+='<th style="background:#0a3d3f;color:#fff;text-align:left">'+esc(x)+"</th>"});
+  h+="</tr></thead><tbody>";
+  rows.forEach(function(r,i){h+='<tr style="background:'+(i%2?"#f2f7f6":"#ffffff")+'">';r.forEach(function(c){h+="<td>"+esc(c).replace(/\n/g,"<br>")+"</td>"});h+="</tr>"});
+  h+="</tbody></table>";
+  var txt=[head.join("\t")].concat(rows.map(function(r){return r.join("\t").replace(/\n/g," / ")})).join("\n");
+  function ok(){toast("Tabel disalin — siap tempel ke Word atau Excel")}
+  function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){toast("Salin gagal — coba pilih tabel manual")}document.body.removeChild(ta)}
+  if(navigator.clipboard&&window.ClipboardItem){
+    navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([h],{type:"text/html"}),"text/plain":new Blob([txt],{type:"text/plain"})})]).then(ok).catch(function(){
+      if(navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok).catch(fb)}else{fb()}
+    });
+  }else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok).catch(fb)}else{fb()}
+}
+
+var state={q:"",lens:"all",crit:[false,false,false,false,false,false,false]};
+var H_RME=["ID","ID Instrumen","Dimensi/Kategori","Inisiatif Detail (Proyek)","2027 Output Target","2028 Output Target","2029 Output Target","PIC (usulan)"];
+var H_PSS=["ID PSS","Dim.","Paket (Inisiatif Detail)","2027 Output Target","2028 Output Target","2029 Output Target","PIC (usulan)","Mendukung RME","Asal PSS (v06)"];
+var H_K=["ID PSS","Dim.","Dimensi/Kategori","Paket (Inisiatif Detail)","2027 Output Target","2028 Output Target","2029 Output Target","PIC (usulan)","Mendukung RME","Asal PSS (v06)"];
+function match(row){if(!state.q)return true;return row.join(" ").toLowerCase().indexOf(state.q)>=0}
+function renderRoad(){
+  var q=state.q,shown=0,total=PRE.length+NAS.length+15+KROW.length,h="";
+  var a=PRE.filter(match),b=NAS.filter(match);
+  shown+=a.length+b.length;
+  h+='<h3 class="bt">Bagian 1 · Preliminary (Penyiapan)<em>RME-001 – RME-006</em></h3>'+tbl(H_RME,a,"t-wide",[4,5,6]);
+  h+='<h3 class="bt">Bagian 2 · Peta Jalan Nasional<em>RME-007 – RME-014</em></h3>'+tbl(H_RME,b,"t-wide",[4,5,6]);
+  h+='<h3 class="bt">Bagian 3 · Peta Jalan Puskesmas Sesuai Tingkat Kematangan<em>PSS-P1 – PSS-P5</em></h3>';
+  h+='<div class="note">Seluruh kelompok ditargetkan Level 3 pada 2029, dibuktikan lewat berita acara penilaian ulang Dinkes (RME-001) dan dashboard RME-013 — bukan klaim mandiri. <span class="star">★</span> langkah prasyarat ditarik ke Tahun 1: P3-Level 3 untuk Menengah &amp; Terbatas, P1-Level 2 untuk Terbatas. <span class="star2">★²</span> percepatan non-Papua: P3-Level 2 klaster Terbatas yang belum aktif wajib tuntas 2027. Jadwal indikatif — puskesmas yang lolos penilaian ulang lebih awal dapat langsung naik tahap.</div>';
+  var any=false;
+  GRP.forEach(function(g){
+    if(state.lens!=="all"&&state.lens!==g.k)return;
+    var rows=g.rows.filter(match);
+    shown+=rows.length;
+    if(q&&!rows.length)return;
+    any=true;
+    h+='<div class="grp" style="--gc:'+g.c+';--gb:'+g.bg+'">'+esc(g.name)+"<small>"+esc(g.sub)+"</small></div>"+tbl(H_PSS,rows,"t-wide",[3,4,5]);
+  });
+  if(!any&&q){h+='<div class="tw"><div class="empty">Tidak ada paket PSS yang cocok pada klaster terpilih.</div></div>'}
+  var k=KROW.filter(match);
+  shown+=k.length;
+  h+='<h3 class="bt">Bagian 4 · Paket Kab/Kota dan Vendor<em>Berlaku untuk semua kelompok</em></h3>';
+  h+='<div class="note">Paket PSS-K1 sampai PSS-K4 dijalankan sekali pada tingkat kab/kota dan vendor, bukan per puskesmas. PSS-K1 dan PSS-K3 menjadi gate sebelum bridging API dimulai.</div>'+tbl(H_K,k,"t-wide",[4,5,6]);
+  $("#road").innerHTML=h;
+  $("#cnt").textContent=shown+" dari "+total+" baris ditampilkan";
+}
+function renderStatic(){
+  $("#figs").innerHTML=FIGS.map(function(f){return '<div class="fig '+f[3]+'"><b>'+f[0]+"</b><span>"+esc(f[1])+"</span><em>"+esc(f[2])+"</em></div>"}).join("");
+  $("#ladder").innerHTML=LADDER.map(function(l){
+    return '<div class="lcol" style="--lc:'+l.c+'"><h4>'+esc(l.n)+"</h4>"+l.r.map(function(r){return '<div class="lrow"><b>'+r[0]+"</b><span>"+fmt(r[1])+"</span></div>"}).join("")+"</div>";
+  }).join("");
+  $("#lvtable").innerHTML=tbl(["ID PSS","Dim.","Dimensi/Kategori","Paket (Inisiatif Detail)","Level 1 (Initial/Performed)","Level 2 (Managed)","Level 3 (Defined)","Mendukung RME"],LV,"t-mid");
+  $("#cnt2").textContent=LV.length+" paket induk";
+  $("#lvnote").innerHTML='<b>Keterangan.</b> <span class="star">★</span> ditarik ke Tahun 1 (P3-Level 3 untuk Terbatas &amp; Menengah; P1-Level 2 untuk Terbatas). <span class="star2">★²</span> P3-Level 2 Terbatas non-Papua yang belum aktif wajib tuntas 2027. Keduanya prasyarat kerja, bukan klaim level penuh. Level 3 pada PSS-P4 dan PSS-P5 dipenuhi melalui PSS-K4 dengan bukti log tiket/SLA per puskesmas. Seluruh 23 inisiatif PSS-02 sampai PSS-24 pada v06 sudah terpetakan (PSS-01 tidak ada di v06).';
+  $("#basetable").innerHTML=tbl(["Indikator","Jumlah puskesmas","% dari total","Catatan"],BASE,"t-small",null,[1,2]);
+  $("#cnt4").textContent=BASE.length+" indikator";
+  $("#tgttable").innerHTML=tbl(["Indikator","Awal (2026)","Akhir 2027","Akhir 2028","Akhir 2029","Proyek terkait","Inisiatif Terkait"],TGT,"t-mid",null,[1,2,3,4,5]);
+  $("#cnt5").textContent=TGT.length+" indikator";
+  $("#ruletable").innerHTML=tbl(["Topik","Ketentuan"],RULE,"t-small");
+  $("#cnt6").textContent=RULE.length+" aturan";
+  $("#chgtable").innerHTML=tbl(["No","Perubahan","Alasan","Lokasi"],CHG,"t-mid",null,[0]);
+  $("#cnt7").textContent=CHG.length+" perubahan";
+  $("#charts").innerHTML=CHART.map(function(c){
+    return '<div class="chart" style="--bc:'+c.c+'"><h4>'+esc(c.t)+"</h4><p>"+esc(c.s)+"</p>"+c.d.map(function(d){
+      return '<div class="brow"><em>'+d[0]+'</em><div class="btrack"><div class="bfill" data-w="'+d[1]+'"></div></div><b>'+d[2]+"</b></div>";
+    }).join("")+"</div>";
+  }).join("");
+}
+function renderCrit(){
+  var head=["Terpenuhi","Aspek","Dim.","Kriteria lulus Level 3","Bukti verifikasi","Verifikator","Terkait"];
+  var h='<div class="tw"><table class="t-mid"><thead><tr>';
+  head.forEach(function(x){h+="<th>"+esc(x)+"</th>"});
+  h+="</tr></thead><tbody>";
+  CRIT.forEach(function(c,i){
+    h+='<tr class="'+(state.crit[i]?"done":"")+'"><td><input class="cbx" type="checkbox" data-i="'+i+'"'+(state.crit[i]?" checked":"")+' aria-label="Tandai aspek '+esc(c[0])+' terpenuhi"></td><td><b>'+esc(c[0])+"</b></td><td>"+fmt(c[1])+"</td><td>"+fmt(c[2])+"</td><td>"+fmt(c[3])+"</td><td>"+fmt(c[4])+"</td><td>"+fmt(c[5])+"</td></tr>";
+  });
+  $("#crittable").innerHTML=h+"</tbody></table></div>";
+  updateCritBar();
+}
+function updateCritBar(){
+  var n=state.crit.filter(Boolean).length;
+  $("#critNum").textContent=n+" / 7";
+  var f=$("#critFill");f.style.width=(n/7*100)+"%";f.classList.toggle("ok",n===7);
+  var s=$("#critState");
+  s.textContent=n===7?"Memenuhi kriteria Level 3 — siap diverifikasi":(n===0?"Belum memenuhi Level 3":n+" dari 7 aspek terpenuhi");
+  s.classList.toggle("ok",n===7);
+}
+function fillBars(){Array.prototype.forEach.call(document.querySelectorAll(".bfill"),function(b){b.style.width=b.getAttribute("data-w")+"%"})}
+function bind(){
+  $("#q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();renderRoad()});
+  $("#lens").addEventListener("click",function(e){
+    var b=e.target.closest("[data-g]");if(!b)return;
+    state.lens=b.getAttribute("data-g");
+    Array.prototype.forEach.call(document.querySelectorAll("#lens button"),function(x){x.classList.toggle("on",x===b)});
+    renderRoad();
+  });
+  $("#crittable").addEventListener("change",function(e){
+    var c=e.target.closest(".cbx");if(!c)return;
+    state.crit[+c.getAttribute("data-i")]=c.checked;
+    var tr=c.closest("tr");if(tr)tr.classList.toggle("done",c.checked);
+    updateCritBar();
+  });
+  $("#critReset").addEventListener("click",function(){state.crit=[false,false,false,false,false,false,false];renderCrit();toast("Simulator kriteria direset")});
+  $("#print").addEventListener("click",function(){window.print()});
+  $("#toTop").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+  $("#copyAll").addEventListener("click",function(){
+    var head=H_RME.concat(["Mendukung RME","Asal PSS (v06)"]);
+    var all=PRE.concat(NAS).map(function(r){return r.concat(["–","–"])});
+    GRP.forEach(function(g){g.rows.forEach(function(r){all.push([r[0],r[1],g.name,r[2],r[3],r[4],r[5],r[6],r[7],r[8]])})});
+    KROW.forEach(function(r){all.push(r)});
+    copyTable(head,all,"Peta Jalan Implementasi RME di Puskesmas 2027–2029 (v07)");
+  });
+  $("#copyLv").addEventListener("click",function(){copyTable(["ID PSS","Dim.","Dimensi/Kategori","Paket","Level 1","Level 2","Level 3","Mendukung RME"],LV,"Paket PSS per Level Kematangan")});
+  $("#copyCrit").addEventListener("click",function(){copyTable(["Aspek","Dim.","Kriteria lulus Level 3","Bukti verifikasi","Verifikator","Terkait"],CRIT,"Kriteria Penilaian Level 3")});
+  $("#copyBase").addEventListener("click",function(){copyTable(["Indikator","Jumlah puskesmas","% dari total","Catatan"],BASE,"Baseline SATUSEHAT Puskesmas")});
+  $("#copyTgt").addEventListener("click",function(){copyTable(["Indikator","Awal (2026)","Akhir 2027","Akhir 2028","Akhir 2029","Proyek terkait","Inisiatif Terkait"],TGT,"Target Capaian Nasional per Tahun")});
+  $("#copyRule").addEventListener("click",function(){copyTable(["Topik","Ketentuan"],RULE,"Aturan Main, Definisi, dan Legenda")});
+  $("#copyChg").addEventListener("click",function(){copyTable(["No","Perubahan","Alasan","Lokasi"],CHG,"Catatan Perubahan 06A ke 07")});
+  window.addEventListener("beforeprint",fillBars);
+}
+function reveal(){
+  var els=document.querySelectorAll(".rv");
+  if(!("IntersectionObserver" in window)){
+    Array.prototype.forEach.call(els,function(e){e.classList.add("in")});fillBars();return;
+  }
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.1});
+  Array.prototype.forEach.call(els,function(e){io.observe(e)});
+  var ch=$("#charts");
+  if(ch){var io2=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){fillBars();io2.unobserve(x.target)}})},{threshold:.25});io2.observe(ch)}
+  var links=document.querySelectorAll("#nav a"),map={};
+  Array.prototype.forEach.call(links,function(a){map[a.getAttribute("href").slice(1)]=a});
+  var io3=new IntersectionObserver(function(en){en.forEach(function(x){
+    if(x.isIntersecting){Array.prototype.forEach.call(links,function(a){a.classList.remove("on")});if(map[x.target.id])map[x.target.id].classList.add("on")}
+  })},{rootMargin:"-45% 0px -50% 0px"});
+  ["s1","s2","s3","s4","s5","s6","s7"].forEach(function(id){var s=document.getElementById(id);if(s)io3.observe(s)});
+}
+function init(){renderStatic();renderRoad();renderCrit();bind();reveal()}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init)}else{init()}
+</script>
+</body>
+</html>
